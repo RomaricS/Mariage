@@ -56,6 +56,7 @@ const ui = {
   goodToKnow: { en: 'Good to know', fr: 'Bon à savoir' },
   madeWithLove: { en: 'Made with love', fr: 'Fait avec amour' },
   welcome: { en: 'Welcome', fr: 'Bienvenue' },
+  notYou: { en: 'Not you?', fr: 'Ce n’est pas vous ?' },
   madeForYou: { en: 'this page was made for you.', fr: 'cette page a été faite pour vous.' },
   notReplied: { en: 'You haven’t replied yet', fr: 'Vous n’avez pas encore répondu' },
   replied: { en: 'Thanks — we have your answer', fr: 'Merci — nous avons votre réponse' },

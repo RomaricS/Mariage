@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useContent } from '../data/content';
-import { fetchInvite, rememberedToken } from '../data/invites';
+import { fetchInvite, forgetToken, rememberedToken } from '../data/invites';
 import { useI18n } from '../i18n';
 import type { Invite } from '../lib/model';
 import { downloadIcs } from '../lib/calendar';
@@ -25,17 +25,28 @@ function useMyInvite() {
   const [invite, setInvite] = useState<Invite | null>(null);
   useEffect(() => {
     const token = rememberedToken();
-    if (token) fetchInvite(token).then(setInvite).catch(() => setInvite(null));
+    if (!token) return;
+    fetchInvite(token)
+      .then((inv) => {
+        // A link that was reset or deleted shouldn't keep greeting the old household.
+        if (!inv) forgetToken();
+        setInvite(inv);
+      })
+      .catch(() => setInvite(null));
   }, []);
-  return invite;
+  const forget = () => {
+    forgetToken();
+    setInvite(null);
+  };
+  return [invite, forget] as const;
 }
 
 export default function Home() {
-  const invite = useMyInvite();
+  const [invite, forget] = useMyInvite();
   return (
     <div className="site">
       <Nav invite={invite} />
-      <Hero invite={invite} />
+      <Hero invite={invite} onForget={forget} />
       <Ribbon />
       <Story />
       <TheDay />
@@ -137,7 +148,7 @@ function Countdown() {
   );
 }
 
-function Hero({ invite }: { invite: Invite | null }) {
+function Hero({ invite, onForget }: { invite: Invite | null; onForget: () => void }) {
   const c = useContent();
   const { t, p, fmtDate } = useI18n();
   const reduce = useReducedMotion();
@@ -152,7 +163,10 @@ function Hero({ invite }: { invite: Invite | null }) {
         <div className="hero__text">
           {invite && (
             <motion.div className="hero__welcome" {...rise(0)}>
-              {t('welcome')}, <b>{invite.householdName}</b> — {t('madeForYou')}
+              {t('welcome')}, <b>{invite.householdName}</b> — {t('madeForYou')}{' '}
+              <button type="button" className="hero__notyou" onClick={onForget}>
+                {t('notYou')}
+              </button>
             </motion.div>
           )}
           <motion.div className="kicker kicker--pink" {...rise(0)}>

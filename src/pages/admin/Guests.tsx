@@ -248,6 +248,9 @@ function ShareDrawer({ h, inv, onClose }: { h: Household; inv: Invite; onClose: 
           {copied ? 'Copied ✓' : 'Copy'}
         </button>
       </div>
+      <a className="admin-muted small" href={`/i/${inv.token}?preview=1`} target="_blank" rel="noreferrer">
+        Preview as this household ↗ (doesn’t count as opened, isn’t remembered on your device)
+      </a>
       <div className="share-grid">
         <a href={`sms:?&body=${enc}`} onClick={() => markSent(inv)}>
           Text

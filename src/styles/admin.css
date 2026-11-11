@@ -979,3 +979,259 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- seating plan ---------- */
+.seating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.seating__list {
+  flex: 1 1 250px;
+  max-width: 300px;
+  gap: 10px;
+}
+
+.seating__people {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.seating__main {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .seating__list {
+    max-width: none;
+  }
+  .seating__people {
+    max-height: 260px;
+  }
+}
+
+.seat-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seat-group__head {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amuted);
+}
+
+.seat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #e3ccd2;
+  background: #fff;
+  font-size: 14px;
+  cursor: grab;
+}
+
+.seat-chip i {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--rose);
+}
+
+.seat-chip--pending {
+  border-style: dashed;
+  color: var(--amuted);
+}
+
+.seat-chip--on {
+  cursor: default;
+  background: var(--blush);
+  border-color: transparent;
+  padding-right: 4px;
+}
+
+.seat-chip--declined {
+  text-decoration: line-through;
+}
+
+.seat-chip--on button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.seat-at {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seat-warn {
+  color: #8e2a3f;
+  font-weight: 700;
+}
+
+.floor-wrap {
+  background: #fff;
+  border: 1px solid var(--aline);
+  border-radius: 20px;
+  overflow: auto;
+  perspective: 1300px;
+  perspective-origin: 50% 20%;
+}
+
+.floor {
+  position: relative;
+  min-width: 620px;
+  aspect-ratio: 16 / 10;
+  background-color: #fdf7f4;
+  background-image: linear-gradient(#f3e3e6 1px, transparent 1px), linear-gradient(90deg, #f3e3e6 1px, transparent 1px);
+  background-size: 40px 40px;
+  transition: transform 600ms var(--ease);
+  transform-style: preserve-3d;
+  touch-action: none;
+}
+
+.floor__empty {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amuted);
+}
+
+.is-tilt {
+  overflow: hidden;
+}
+
+.is-tilt .floor {
+  transform: rotateX(54deg) scale(0.86);
+  box-shadow: 0 40px 60px rgba(28, 43, 75, 0.18);
+}
+
+.tbl {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  cursor: grab;
+  user-select: none;
+}
+
+.is-tilt .tbl {
+  cursor: pointer;
+}
+
+.tbl__base,
+.tbl__top {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.tbl--long .tbl__base,
+.tbl--long .tbl__top {
+  border-radius: 12px;
+}
+
+.tbl__base {
+  background: rgba(28, 43, 75, 0.18);
+}
+
+.tbl__top {
+  background: var(--navy);
+  border: 3px solid var(--pink);
+  transition: transform 600ms var(--ease);
+}
+
+.tbl.is-selected .tbl__top {
+  background: var(--rose);
+  border-color: var(--navy);
+}
+
+.tbl.is-drop .tbl__top {
+  background: #2f6b4f;
+}
+
+.tbl.is-over .tbl__top {
+  border-color: #c0392b;
+  border-style: dashed;
+}
+
+.tbl__top i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--pink-2);
+}
+
+.tbl__top i.is-taken {
+  background: var(--pink-2);
+  border-color: var(--navy);
+}
+
+.tbl__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  pointer-events: none;
+  transition: transform 600ms var(--ease);
+}
+
+.tbl__label b {
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-tilt .tbl__top {
+  transform: translateZ(26px);
+}
+
+.is-tilt .tbl__label {
+  transform: translateZ(27px);
+}
+
+.abtn[aria-pressed='true'] {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.seating__list .search {
+  flex: none;
+}

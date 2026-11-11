@@ -21,6 +21,15 @@ const icons = {
       <path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2" />
     </svg>
   ),
+  seating: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="3.5" r="1" />
+      <circle cx="12" cy="20.5" r="1" />
+      <circle cx="3.5" cy="12" r="1" />
+      <circle cx="20.5" cy="12" r="1" />
+    </svg>
+  ),
   content: (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M4 20h4L19 9l-4-4L4 16z" />
@@ -172,6 +181,7 @@ export default function AdminLayout() {
             {icons.overview}Overview
           </NavLink>
           <NavLink to="/admin/guests">{icons.guests}Guests &amp; invites</NavLink>
+          <NavLink to="/admin/seating">{icons.seating}Seating</NavLink>
           <NavLink to="/admin/content">{icons.content}Site content</NavLink>
           <Link to="/admin/content?s=registry">
             <GiftIcon size={18} />

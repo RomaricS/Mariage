@@ -538,6 +538,16 @@ select {
   line-height: 1.45;
 }
 
+.hero__notyou {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--pink);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 13px;
+}
+
 .hero__names {
   margin: 0;
   font-family: var(--serif);

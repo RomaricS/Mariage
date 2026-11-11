@@ -199,7 +199,16 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         syncing.current = false;
         setSyncTick((t) => t + 1);
       },
-      (e: Error) => setError(e.message), // stays locked: no retry loop on a rules error
+      (e: Error) => {
+        // Try again in a minute (the brake above still caps how often), so one failed save
+        // doesn't leave answers un-copied until the page is reloaded.
+        setError(`Couldn’t save the latest sync (${e.message}). Retrying in a minute.`);
+        setTimeout(() => {
+          syncing.current = false;
+          setError(null);
+          setSyncTick((t) => t + 1);
+        }, 60_000);
+      },
     );
   }, [loaded, workspaceId, households, invites, guests, syncTick]);
 
@@ -353,6 +362,40 @@ export async function resetLink(ws: string, inv: Invite, guests: Guest[]) {
 
 /** Links always use the real domain, even when the admin is opened from *.web.app or localhost. */
 const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://kalahandromaric.com').replace(/\/$/, '');
+
+/* ---------- seating plan (admin/seating, one document) ---------- */
+
+export interface SeatTable {
+  id: string;
+  name: string;
+  seats: number;
+  shape: 'round' | 'long';
+  /** Position on the floor plan, in percent of its width / height. */
+  x: number;
+  y: number;
+}
+
+export interface Seating {
+  tables: SeatTable[];
+  /** guest id → table id */
+  assign: Record<string, string>;
+}
+
+const seatingDoc = doc(db, 'admin', 'seating');
+
+export function watchSeating(cb: (s: Seating) => void, onError: (e: Error) => void) {
+  return onSnapshot(
+    seatingDoc,
+    (snap) => {
+      const d = snap.data() as Partial<Seating> | undefined;
+      cb({ tables: d?.tables ?? [], assign: d?.assign ?? {} });
+    },
+    onError,
+  );
+}
+
+export const saveSeating = (s: Seating) => setDoc(seatingDoc, { ...s, updatedAt: Date.now() });
+export const newTableId = () => uid().slice(0, 8);
 
 export function inviteUrl(token: string) {
   return `${SITE_URL}/i/${token}`;
