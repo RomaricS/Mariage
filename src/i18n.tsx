@@ -39,8 +39,8 @@ const ui = {
   pickup: { en: 'Pickup', fr: 'Point de départ' },
   seeYouThere: { en: 'See you there', fr: 'On vous y attend' },
   shuttleAlt: {
-    en: 'Drawing: a shuttle picks guests up at the hotel and drives them to the wedding venue',
-    fr: 'Dessin : une navette prend les invités à l’hôtel et les emmène au lieu du mariage',
+    en: 'Drawing: a shuttle takes guests from the hotel to the wedding venue and back',
+    fr: 'Dessin : une navette emmène les invités de l’hôtel au lieu du mariage, puis les ramène',
   },
   onSite: { en: 'On site', fr: 'Sur place' },
   visitSite: { en: 'Visit their site', fr: 'Voir leur site' },

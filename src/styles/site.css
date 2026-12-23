@@ -993,7 +993,8 @@ select {
   }
 }
 
-/* One 18s loop: stop 1 at 14–22%, stop 2 at 36–44%, venue at 62–82%, then off the right edge.
+/* One 32s round trip: stop 1 at 9–13%, stop 2 at 22–26%, venue at 38–54% (guests off, bus turns
+   around, guests back on), then stop 2 at 66–70%, stop 1 at 79–83% and off the left edge.
    Everything below (wheels, passengers, labels, camera) is timed to those numbers. */
 .shuttle {
   container-type: inline-size;
@@ -1009,7 +1010,7 @@ select {
 }
 
 .shuttle [class*='shuttle__'] {
-  animation-duration: 18s;
+  animation-duration: 32s;
   animation-iteration-count: infinite;
   animation-play-state: paused;
 }
@@ -1032,6 +1033,13 @@ select {
   offset-rotate: auto;
   transform-origin: 0 0;
   animation-name: shuttle-drive;
+}
+
+/* The lettering turns with the bus and back again, so it never reads mirrored. */
+.shuttle__turn,
+.shuttle__name {
+  transform-origin: 0 0;
+  animation-name: shuttle-turn;
 }
 
 .shuttle__wheel,
@@ -1118,23 +1126,34 @@ select {
     offset-distance: 0%;
     animation-timing-function: cubic-bezier(0.3, 0.2, 0.3, 1);
   }
-  14%,
-  22% {
+  9%,
+  13% {
     offset-distance: 26.29%;
     animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
   }
-  36%,
-  44% {
+  22%,
+  26% {
     offset-distance: 49.96%;
     animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
   }
-  62%,
-  82% {
+  38%,
+  54% {
     offset-distance: 74.72%;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  66%,
+  70% {
+    offset-distance: 49.96%;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  79%,
+  83% {
+    offset-distance: 26.29%;
     animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.7);
   }
+  96%,
   100% {
-    offset-distance: 100%;
+    offset-distance: 0%;
   }
 }
 
@@ -1143,56 +1162,91 @@ select {
     offset-distance: 0%;
     animation-timing-function: cubic-bezier(0.3, 0.2, 0.3, 1);
   }
-  14%,
-  30% {
+  9%,
+  17% {
     offset-distance: 26.29%;
     animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
   }
-  62%,
-  82% {
+  38%,
+  54% {
     offset-distance: 74.72%;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  75%,
+  83% {
+    offset-distance: 26.29%;
     animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.7);
   }
+  96%,
   100% {
-    offset-distance: 100%;
+    offset-distance: 0%;
+  }
+}
+
+@keyframes shuttle-turn {
+  0%,
+  45% {
+    transform: scaleX(1);
+  }
+  47%,
+  97% {
+    transform: scaleX(-1);
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
   }
 }
 
 @keyframes shuttle-wheel {
   0% {
-    transform: rotate(0);
+    transform: rotate(0deg);
   }
-  14%,
-  22% {
+  9%,
+  13% {
     transform: rotate(1080deg);
   }
-  36%,
-  44% {
+  22%,
+  26% {
     transform: rotate(2060deg);
   }
-  62%,
-  82% {
+  38%,
+  54% {
     transform: rotate(3060deg);
   }
+  66%,
+  70% {
+    transform: rotate(4060deg);
+  }
+  79%,
+  83% {
+    transform: rotate(5040deg);
+  }
+  96%,
   100% {
-    transform: rotate(4100deg);
+    transform: rotate(6120deg);
   }
 }
 
 @keyframes shuttle-wheel-1 {
   0% {
-    transform: rotate(0);
+    transform: rotate(0deg);
   }
-  14%,
-  30% {
+  9%,
+  17% {
     transform: rotate(1080deg);
   }
-  62%,
-  82% {
+  38%,
+  54% {
     transform: rotate(3060deg);
   }
+  75%,
+  83% {
+    transform: rotate(5040deg);
+  }
+  96%,
   100% {
-    transform: rotate(4100deg);
+    transform: rotate(6120deg);
   }
 }
 
@@ -1214,82 +1268,92 @@ select {
 
 @keyframes shuttle-wait1 {
   0%,
-  16%,
+  11%,
+  82%,
   100% {
     opacity: 1;
   }
-  19%,
-  94% {
+  12.5%,
+  80.5% {
     opacity: 0;
   }
 }
 
 @keyframes shuttle-wait2 {
   0%,
-  38%,
+  24%,
+  69%,
   100% {
     opacity: 1;
   }
-  41%,
-  94% {
+  25.5%,
+  67.5% {
     opacity: 0;
   }
 }
 
 @keyframes shuttle-ride1 {
   0%,
-  17%,
-  71%,
+  11%,
+  41%,
+  51%,
+  82%,
   100% {
     opacity: 0;
   }
-  20%,
-  68% {
+  12.5%,
+  39.5%,
+  52.5%,
+  80.5% {
     opacity: 1;
   }
 }
 
 @keyframes shuttle-ride2 {
   0%,
-  39%,
-  71%,
+  24%,
+  41%,
+  51%,
+  69%,
   100% {
     opacity: 0;
   }
-  42%,
-  68% {
+  25.5%,
+  39.5%,
+  52.5%,
+  67.5% {
     opacity: 1;
   }
 }
 
 @keyframes shuttle-arrived {
   0%,
-  68%,
-  98%,
+  39.5%,
+  52.5%,
   100% {
     opacity: 0;
   }
-  72%,
-  92% {
+  41%,
+  51% {
     opacity: 1;
   }
 }
 
 @keyframes shuttle-spark {
   0%,
-  63% {
+  39% {
     opacity: 0;
     transform: translateY(14px) scale(0.3);
   }
-  68% {
+  41.5% {
     opacity: 1;
-    transform: translateY(0) scale(1.15);
+    transform: translateY(0px) scale(1.15);
   }
-  78% {
+  47% {
     opacity: 1;
     transform: translateY(-10px) scale(1);
   }
-  86%,
+  51%,
   100% {
     opacity: 0;
     transform: translateY(-26px) scale(0.8);
@@ -1298,39 +1362,47 @@ select {
 
 @keyframes shuttle-label1 {
   0%,
-  10%,
-  26%,
+  6%,
+  16%,
+  76%,
+  86%,
   100% {
     fill: #b9c4da;
   }
-  14%,
-  22% {
+  9%,
+  13%,
+  79%,
+  83% {
     fill: #f2c4cc;
   }
 }
 
 @keyframes shuttle-label2 {
   0%,
-  32%,
-  48%,
+  19%,
+  29%,
+  63%,
+  73%,
   100% {
     fill: #b9c4da;
   }
-  36%,
-  44% {
+  22%,
+  26%,
+  66%,
+  70% {
     fill: #f2c4cc;
   }
 }
 
 @keyframes shuttle-label3 {
   0%,
-  58%,
-  86%,
+  35%,
+  57%,
   100% {
     fill: #b9c4da;
   }
-  62%,
-  82% {
+  38%,
+  54% {
     fill: #f2c4cc;
   }
 }
@@ -1366,34 +1438,45 @@ select {
 
 @keyframes shuttle-pan {
   0%,
-  14%,
-  22%,
-  100% {
+  13% {
     transform: translateX(0);
     animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
   }
-  36%,
-  44% {
+  22%,
+  26% {
     transform: translateX(calc(50cqw - 409px));
     animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
   }
-  62%,
-  92% {
+  38%,
+  54% {
     transform: translateX(calc(100cqw - 818px));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  66%,
+  70% {
+    transform: translateX(calc(50cqw - 409px));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  79%,
+  100% {
+    transform: translateX(0);
   }
 }
 
 @keyframes shuttle-pan-1 {
   0%,
-  14%,
-  30%,
-  100% {
+  17% {
     transform: translateX(0);
     animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
   }
-  62%,
-  92% {
+  38%,
+  54% {
     transform: translateX(calc(100cqw - 818px));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  75%,
+  100% {
+    transform: translateX(0);
   }
 }
 

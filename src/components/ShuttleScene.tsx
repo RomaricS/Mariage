@@ -71,7 +71,7 @@ export interface SceneStop {
 }
 
 /**
- * The shuttle picking guests up at one or two hotels and dropping them at the venue.
+ * The shuttle's round trip: guests ride from one or two hotels to the venue, then back again.
  * Plays only while on screen; on phones the view follows the bus. Motion lives in site.css.
  */
 export function ShuttleScene({ stops, venue, pickupLabel, arriveLabel, alt }: { stops: SceneStop[]; venue: string; pickupLabel: string; arriveLabel: string; alt: string }) {
@@ -163,39 +163,41 @@ export function ShuttleScene({ stops, venue, pickupLabel, arriveLabel, alt }: { 
 
         {/* bus, drawn around the point where it touches the road */}
         <g className="shuttle__bus" style={{ offsetPath: `path('${ROAD}')` }}>
-          <path d="M64 -30 L190 -8 L190 4 L64 -18 Z" fill="#FFF8F4" opacity={0.14} />
-          <g className="shuttle__bob">
-            <rect x="-66" y="-66" width="132" height="54" rx="14" fill="#FFF8F4" />
-            <path d="M-66 -34 H66 V-24 a12 12 0 0 1 -12 12 H-54 a12 12 0 0 1 -12 -12 Z" fill="#F2C4CC" />
-            {[-57, -27, 3].map((x) => (
-              <rect key={x} x={x} y="-58" width="26" height="20" rx="5" fill="#1C2B4B" />
-            ))}
-            <path d="M34 -58 H52 a9 9 0 0 1 9 9 V-38 H34 Z" fill="#1C2B4B" />
-            <circle cx="47" cy="-45" r="5" fill="#E3A9B5" />
-            <path d="M40 -38 a7 6 0 0 1 14 0 z" fill="#9FB4D6" />
-            <g className="shuttle__ride1">
-              <circle cx="-49" cy="-45" r="5" fill="#FFF8F4" />
-              <circle cx="-39" cy="-46" r="5" fill="#E3A9B5" />
-            </g>
-            {second && (
-              <g className="shuttle__ride2">
-                <circle cx="-19" cy="-45" r="5" fill="#F2C4CC" />
-                <circle cx="-9" cy="-46" r="5" fill="#FFF8F4" />
-                <circle cx="16" cy="-45" r="5" fill="#E3A9B5" />
+          <g className="shuttle__turn">
+            <path d="M64 -30 L190 -8 L190 4 L64 -18 Z" fill="#FFF8F4" opacity={0.14} />
+            <g className="shuttle__bob">
+              <rect x="-66" y="-66" width="132" height="54" rx="14" fill="#FFF8F4" />
+              <path d="M-66 -34 H66 V-24 a12 12 0 0 1 -12 12 H-54 a12 12 0 0 1 -12 -12 Z" fill="#F2C4CC" />
+              {[-57, -27, 3].map((x) => (
+                <rect key={x} x={x} y="-58" width="26" height="20" rx="5" fill="#1C2B4B" />
+              ))}
+              <path d="M34 -58 H52 a9 9 0 0 1 9 9 V-38 H34 Z" fill="#1C2B4B" />
+              <circle cx="47" cy="-45" r="5" fill="#E3A9B5" />
+              <path d="M40 -38 a7 6 0 0 1 14 0 z" fill="#9FB4D6" />
+              <g className="shuttle__ride1">
+                <circle cx="-49" cy="-45" r="5" fill="#FFF8F4" />
+                <circle cx="-39" cy="-46" r="5" fill="#E3A9B5" />
               </g>
-            )}
-            <text className="shuttle__name" x="0" y="-19" fontSize={15}>
-              K &amp; R
-            </text>
-            <circle cx="62" cy="-25" r="3.5" fill="#FFF8F4" />
-          </g>
-          {[-36, 36].map((x) => (
-            <g key={x} className="shuttle__wheel">
-              <circle cx={x} cy="-11" r="11" fill="#0E1730" />
-              <circle cx={x} cy="-11" r="5" fill="#F2C4CC" />
-              <path d={`M${x} -20 V-2 M${x - 9} -11 H${x + 9}`} stroke="#FFF8F4" strokeWidth={1.6} />
+              {second && (
+                <g className="shuttle__ride2">
+                  <circle cx="-19" cy="-45" r="5" fill="#F2C4CC" />
+                  <circle cx="-9" cy="-46" r="5" fill="#FFF8F4" />
+                  <circle cx="16" cy="-45" r="5" fill="#E3A9B5" />
+                </g>
+              )}
+              <text className="shuttle__name" x="0" y="-19" fontSize={15}>
+                K &amp; R
+              </text>
+              <circle cx="62" cy="-25" r="3.5" fill="#FFF8F4" />
             </g>
-          ))}
+            {[-36, 36].map((x) => (
+              <g key={x} className="shuttle__wheel">
+                <circle cx={x} cy="-11" r="11" fill="#0E1730" />
+                <circle cx={x} cy="-11" r="5" fill="#F2C4CC" />
+                <path d={`M${x} -20 V-2 M${x - 9} -11 H${x + 9}`} stroke="#FFF8F4" strokeWidth={1.6} />
+              </g>
+            ))}
+          </g>
         </g>
 
         <Label x={250} stop={1} name={first.name} sub={`${pickupLabel} ${first.n}`} />
