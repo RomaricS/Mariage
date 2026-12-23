@@ -74,6 +74,15 @@ export const PlaneIcon = (p: P) => (
   </svg>
 );
 
+export const BusIcon = (p: P) => (
+  <svg {...stroke(p)}>
+    <rect x="3" y="5" width="18" height="12" rx="3" />
+    <path d="M3 11h18M9 5v6M15 5v6" />
+    <circle cx="7.5" cy="18" r="1.8" />
+    <circle cx="16.5" cy="18" r="1.8" />
+  </svg>
+);
+
 export const HeartIcon = (p: P) => (
   <svg {...stroke(p)}>
     <path d="M12 20s-7.5-4.5-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.5-7.5 10-7.5 10z" />

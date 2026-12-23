@@ -45,6 +45,23 @@ export interface FaqItem {
   a: L;
 }
 
+export interface Hotel {
+  name: string;
+  address: string;
+  /** Room block, ISO dates (first night / checkout). */
+  from: string;
+  to: string;
+  bookUrl: string;
+  /** Optional line under the dates, e.g. a group code. */
+  note: L;
+  /** Shuttle; leave pickup and times empty when it doesn't stop here. Times are 24h HH:MM. */
+  pickup: L;
+  goFrom: string;
+  goTo: string;
+  backFrom: string;
+  backTo: string;
+}
+
 export interface SiteContent {
   couple: { a: string; b: string };
   /** ISO date, e.g. 2027-06-19 */
@@ -58,6 +75,8 @@ export interface SiteContent {
   contactEmail: string;
   hero: { kicker: L; line: L; photo: string };
   venue: { name: string; address: string; city: string; mapsUrl: string; photo: string; travel: L };
+  /** Hidden on the site until a hotel is added. */
+  stay: { title: L; intro: L; hotels: Hotel[] };
   story: { title: L; chapters: StoryChapter[] };
   extras: { title: L; intro: L; items: Extra[] };
   program: { title: L; items: ProgramItem[] };

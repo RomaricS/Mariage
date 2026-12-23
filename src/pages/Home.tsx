@@ -6,9 +6,12 @@ import { fetchInvite, forgetToken, rememberedToken } from '../data/invites';
 import { useI18n } from '../i18n';
 import type { Invite } from '../lib/model';
 import { downloadIcs } from '../lib/calendar';
+import { hasShuttle, visibleHotels } from '../lib/stay';
 import { logoUrl, webUrl } from '../lib/logos';
+import { ShuttleScene } from '../components/ShuttleScene';
 import { LangToggle, Monogram, Names, Reveal, useNow } from '../components/ui';
 import {
+  BusIcon,
   CalendarIcon,
   CameraIcon,
   CloseIcon,
@@ -51,6 +54,7 @@ export default function Home() {
       <Ribbon />
       <Story />
       <TheDay />
+      <Stay />
       <Extras />
       <Program />
       <Attire />
@@ -74,6 +78,7 @@ function Nav({ invite }: { invite: Invite | null }) {
   const links: [string, Parameters<typeof t>[0]][] = [
     ['#story', 'navStory'],
     ['#details', 'navDay'],
+    ...(visibleHotels(c).length ? ([['#stay', 'navStay']] as [string, 'navStay'][]) : []),
     ['#program', 'navProgram'],
     ['#attire', 'navAttire'],
     ['#registry', 'navRegistry'],
@@ -314,6 +319,112 @@ function TheDay() {
             <span>{p(c.venue.travel)}</span>
           </div>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** The part of a title after its first comma is set in pink italics. */
+function AccentTitle({ text }: { text: string }) {
+  const i = text.indexOf(',');
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i + 1)} <em className="accent">{text.slice(i + 1).trim()}</em>
+    </>
+  );
+}
+
+function Stay() {
+  const c = useContent();
+  const { t, p, fmtTime, fmtRange } = useI18n();
+  const hotels = visibleHotels(c);
+  if (!hotels.length) return null;
+  const stops = hotels.map((h, i) => ({ n: i + 1, name: h.name, bus: hasShuttle(h) })).filter((s) => s.bus);
+  const hours = (from: string, to: string) => [from, to].filter(Boolean).map(fmtTime).join(' – ');
+  return (
+    <section id="stay" className="section wrap">
+      <Reveal className="section-head section-head--center">
+        <div className="kicker">{t(stops.length ? 'stayKicker' : 'stayKickerNoBus')}</div>
+        <h2 className="h2">
+          <AccentTitle text={p(c.stay.title)} />
+        </h2>
+      </Reveal>
+      <Reveal>
+        <p className="body body--center stay__intro">{p(c.stay.intro)}</p>
+      </Reveal>
+      {stops.length > 0 && (
+        <Reveal>
+          <ShuttleScene stops={stops.slice(0, 2)} venue={c.venue.name} pickupLabel={t('pickup')} arriveLabel={t('seeYouThere')} alt={t('shuttleAlt')} />
+        </Reveal>
+      )}
+      <div className="hotels">
+        {hotels.map((h, i) => {
+          const dates = fmtRange(h.from, h.to);
+          const book = webUrl(h.bookUrl);
+          const facts: [string, string][] = [
+            [t('pickup'), p(h.pickup)],
+            [t('toWedding'), hours(h.goFrom, h.goTo)],
+            [t('backToHotel'), hours(h.backFrom, h.backTo)],
+          ];
+          return (
+            <Reveal key={i} delay={i * 0.1} className="hotel">
+              <div className="hotel__main">
+                <div className="hotel__head">
+                  <span className="hotel__num">{i + 1}</span>
+                  <h3 className="h3">{h.name}</h3>
+                </div>
+                {h.address && (
+                  <div className="hotel__line">
+                    <PinIcon /> <span>{h.address}</span>
+                  </div>
+                )}
+                {dates && (
+                  <div className="hotel__line">
+                    <CalendarIcon />
+                    <span>
+                      {t('roomsHeld')} <b>{dates}</b>
+                    </span>
+                  </div>
+                )}
+                {p(h.note) && <p className="body">{p(h.note)}</p>}
+                <div className="row-wrap hotel__actions">
+                  {book && (
+                    <a className="btn btn--navy" href={book} target="_blank" rel="noreferrer">
+                      {t('bookRoom')}
+                    </a>
+                  )}
+                  <a
+                    className="btn btn--outline"
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${h.name} ${h.address}`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {t('directions')}
+                  </a>
+                </div>
+              </div>
+              {hasShuttle(h) && (
+                <div className="hotel__bus">
+                  <div className="hotel__bus-title">
+                    <BusIcon size={22} /> {t('shuttleFromHere')}
+                  </div>
+                  <dl className="hotel__facts">
+                    {facts.map(
+                      ([label, value]) =>
+                        value && (
+                          <div key={label}>
+                            <dt>{label}</dt>
+                            <dd>{value}</dd>
+                          </div>
+                        ),
+                    )}
+                  </dl>
+                </div>
+              )}
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );

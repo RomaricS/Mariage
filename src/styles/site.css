@@ -847,6 +847,557 @@ select {
   font-size: 15px;
 }
 
+/* ---------- hotels & shuttle ---------- */
+.accent {
+  color: var(--rose);
+}
+
+.stay__intro {
+  max-width: 580px;
+  margin-top: -24px;
+}
+
+.hotels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.hotel {
+  flex: 1 1 340px;
+  max-width: 588px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #f0d3d8;
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel__main {
+  flex: 1;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hotel__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hotel__num {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.hotel__line {
+  display: flex;
+  gap: 10px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.hotel__line svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--rose);
+}
+
+.hotel__line b {
+  color: var(--navy);
+}
+
+.hotel__actions {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.hotel__bus {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 22px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hotel__bus-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.hotel__bus-title svg {
+  color: var(--pink);
+}
+
+.hotel__facts {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hotel__facts div {
+  flex: 1 1 130px;
+}
+
+.hotel__facts dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.hotel__facts dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .hotel__main,
+  .hotel__bus {
+    padding-inline: 24px;
+  }
+}
+
+/* One 18s loop: stop 1 at 14–22%, stop 2 at 36–44%, venue at 62–82%, then off the right edge.
+   Everything below (wheels, passengers, labels, camera) is timed to those numbers. */
+.shuttle {
+  container-type: inline-size;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.shuttle__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shuttle [class*='shuttle__'] {
+  animation-duration: 18s;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.shuttle.is-playing [class*='shuttle__'] {
+  animation-play-state: running;
+}
+
+.shuttle .shuttle__star {
+  animation-name: shuttle-twinkle;
+  animation-duration: 3.6s;
+}
+
+.shuttle .shuttle__bob {
+  animation-name: shuttle-bob;
+  animation-duration: 0.5s;
+}
+
+.shuttle__bus {
+  offset-rotate: auto;
+  transform-origin: 0 0;
+  animation-name: shuttle-drive;
+}
+
+.shuttle__wheel,
+.shuttle__spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.shuttle__wheel {
+  animation-name: shuttle-wheel;
+  animation-timing-function: linear;
+}
+
+.shuttle--stops-1 .shuttle__bus {
+  animation-name: shuttle-drive-1;
+}
+
+.shuttle--stops-1 .shuttle__wheel {
+  animation-name: shuttle-wheel-1;
+}
+
+.shuttle__spark {
+  animation-name: shuttle-spark;
+}
+
+.shuttle__wait1 {
+  animation-name: shuttle-wait1;
+}
+
+.shuttle__wait2 {
+  animation-name: shuttle-wait2;
+}
+
+.shuttle__ride1 {
+  animation-name: shuttle-ride1;
+}
+
+.shuttle__ride2 {
+  animation-name: shuttle-ride2;
+}
+
+.shuttle__arrived {
+  opacity: 0;
+  animation-name: shuttle-arrived;
+}
+
+.shuttle__sign,
+.shuttle__name {
+  fill: var(--navy);
+  text-anchor: middle;
+  font-weight: 700;
+}
+
+.shuttle__name {
+  font-family: var(--serif);
+  font-weight: 500;
+}
+
+.shuttle__place {
+  fill: #b9c4da;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.shuttle__sub {
+  fill: #b9c4da;
+  font-size: 13px;
+}
+
+.shuttle__place--1 {
+  animation-name: shuttle-label1;
+}
+
+.shuttle__place--2 {
+  animation-name: shuttle-label2;
+}
+
+.shuttle__place--3 {
+  animation-name: shuttle-label3;
+}
+
+@keyframes shuttle-drive {
+  0% {
+    offset-distance: 0%;
+    animation-timing-function: cubic-bezier(0.3, 0.2, 0.3, 1);
+  }
+  14%,
+  22% {
+    offset-distance: 26.29%;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  36%,
+  44% {
+    offset-distance: 49.96%;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  62%,
+  82% {
+    offset-distance: 74.72%;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.7);
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes shuttle-drive-1 {
+  0% {
+    offset-distance: 0%;
+    animation-timing-function: cubic-bezier(0.3, 0.2, 0.3, 1);
+  }
+  14%,
+  30% {
+    offset-distance: 26.29%;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  62%,
+  82% {
+    offset-distance: 74.72%;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.7);
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes shuttle-wheel {
+  0% {
+    transform: rotate(0);
+  }
+  14%,
+  22% {
+    transform: rotate(1080deg);
+  }
+  36%,
+  44% {
+    transform: rotate(2060deg);
+  }
+  62%,
+  82% {
+    transform: rotate(3060deg);
+  }
+  100% {
+    transform: rotate(4100deg);
+  }
+}
+
+@keyframes shuttle-wheel-1 {
+  0% {
+    transform: rotate(0);
+  }
+  14%,
+  30% {
+    transform: rotate(1080deg);
+  }
+  62%,
+  82% {
+    transform: rotate(3060deg);
+  }
+  100% {
+    transform: rotate(4100deg);
+  }
+}
+
+@keyframes shuttle-bob {
+  50% {
+    transform: translateY(-1.6px);
+  }
+}
+
+@keyframes shuttle-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shuttle-wait1 {
+  0%,
+  16%,
+  100% {
+    opacity: 1;
+  }
+  19%,
+  94% {
+    opacity: 0;
+  }
+}
+
+@keyframes shuttle-wait2 {
+  0%,
+  38%,
+  100% {
+    opacity: 1;
+  }
+  41%,
+  94% {
+    opacity: 0;
+  }
+}
+
+@keyframes shuttle-ride1 {
+  0%,
+  17%,
+  71%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  68% {
+    opacity: 1;
+  }
+}
+
+@keyframes shuttle-ride2 {
+  0%,
+  39%,
+  71%,
+  100% {
+    opacity: 0;
+  }
+  42%,
+  68% {
+    opacity: 1;
+  }
+}
+
+@keyframes shuttle-arrived {
+  0%,
+  68%,
+  98%,
+  100% {
+    opacity: 0;
+  }
+  72%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes shuttle-spark {
+  0%,
+  63% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.3);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.8);
+  }
+}
+
+@keyframes shuttle-label1 {
+  0%,
+  10%,
+  26%,
+  100% {
+    fill: #b9c4da;
+  }
+  14%,
+  22% {
+    fill: #f2c4cc;
+  }
+}
+
+@keyframes shuttle-label2 {
+  0%,
+  32%,
+  48%,
+  100% {
+    fill: #b9c4da;
+  }
+  36%,
+  44% {
+    fill: #f2c4cc;
+  }
+}
+
+@keyframes shuttle-label3 {
+  0%,
+  58%,
+  86%,
+  100% {
+    fill: #b9c4da;
+  }
+  62%,
+  82% {
+    fill: #f2c4cc;
+  }
+}
+
+/* Phones: keep the drawing large and pan it so the bus stays in view. */
+@media (max-width: 720px) {
+  .shuttle {
+    border-radius: 22px;
+  }
+
+  .shuttle__svg {
+    width: 818px;
+    height: 300px;
+    max-width: none;
+  }
+
+  .shuttle--stops-2 .shuttle__svg {
+    animation-name: shuttle-pan;
+  }
+
+  .shuttle--stops-1 .shuttle__svg {
+    animation-name: shuttle-pan-1;
+  }
+
+  .shuttle__place {
+    font-size: 21px;
+  }
+
+  .shuttle__sub {
+    font-size: 18px;
+  }
+}
+
+@keyframes shuttle-pan {
+  0%,
+  14%,
+  22%,
+  100% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  36%,
+  44% {
+    transform: translateX(calc(50cqw - 409px));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  62%,
+  92% {
+    transform: translateX(calc(100cqw - 818px));
+  }
+}
+
+@keyframes shuttle-pan-1 {
+  0%,
+  14%,
+  30%,
+  100% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  62%,
+  92% {
+    transform: translateX(calc(100cqw - 818px));
+  }
+}
+
+/* No motion: the bus waits at the first hotel; on phones the drawing can be swiped. */
+@media (prefers-reduced-motion: reduce) {
+  .shuttle {
+    overflow-x: auto;
+  }
+
+  .shuttle [class*='shuttle__'] {
+    animation: none;
+  }
+
+  .shuttle__bus {
+    offset-distance: 26.29%;
+  }
+
+  .shuttle__spark {
+    opacity: 0;
+  }
+}
+
 /* ---------- extras ---------- */
 .extras__head {
   display: flex;

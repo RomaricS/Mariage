@@ -31,6 +31,14 @@ export const defaultContent: SiteContent = {
       fr: 'À Auburn, à environ 25 minutes au nord de Fort Wayne par l’I-69.',
     },
   },
+  stay: {
+    title: { en: 'Stay close, ride with us', fr: 'Dormez tout près, venez avec nous' },
+    intro: {
+      en: 'We’ve set rooms aside nearby, and a shuttle takes you from the hotel to the wedding, so you can leave the car behind.',
+      fr: 'Nous avons réservé des chambres tout près, et une navette vous emmène de l’hôtel au mariage : laissez la voiture sur place.',
+    },
+    hotels: [],
+  },
   story: {
     title: { en: 'How it all began', fr: 'Notre histoire' },
     chapters: [

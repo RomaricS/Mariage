@@ -4,6 +4,7 @@ import type { L, Lang } from './content/types';
 const ui = {
   navStory: { en: 'Our story', fr: 'Notre histoire' },
   navDay: { en: 'The day', fr: 'Le jour J' },
+  navStay: { en: 'Hotels', fr: 'Hôtels' },
   navProgram: { en: 'Program', fr: 'Programme' },
   navAttire: { en: 'Attire', fr: 'Tenue' },
   navRegistry: { en: 'Registry', fr: 'Liste' },
@@ -25,6 +26,20 @@ const ui = {
   openMaps: { en: 'Open in Maps', fr: 'Ouvrir dans Maps' },
   addCalendar: { en: 'Add to calendar', fr: 'Ajouter au calendrier' },
   gettingThere: { en: 'Getting there', fr: 'Accès' },
+  stayKicker: { en: 'Stay & shuttle', fr: 'Hôtels et navette' },
+  stayKickerNoBus: { en: 'Where to stay', fr: 'Où dormir' },
+  roomsHeld: { en: 'Rooms held', fr: 'Chambres réservées' },
+  bookRoom: { en: 'Book a room', fr: 'Réserver une chambre' },
+  directions: { en: 'Directions', fr: 'Itinéraire' },
+  shuttleFromHere: { en: 'Shuttle from here', fr: 'Navette au départ de l’hôtel' },
+  pickup: { en: 'Pickup', fr: 'Point de départ' },
+  toWedding: { en: 'To the wedding', fr: 'Vers le mariage' },
+  backToHotel: { en: 'Back to the hotel', fr: 'Retour à l’hôtel' },
+  seeYouThere: { en: 'See you there', fr: 'On vous y attend' },
+  shuttleAlt: {
+    en: 'Drawing: a shuttle picks guests up at the hotel and drives them to the wedding venue',
+    fr: 'Dessin : une navette prend les invités à l’hôtel et les emmène au lieu du mariage',
+  },
   onSite: { en: 'On site', fr: 'Sur place' },
   visitSite: { en: 'Visit their site', fr: 'Voir leur site' },
   programLabel: { en: 'Program of the day', fr: 'Programme de la journée' },
@@ -126,6 +141,8 @@ interface I18n {
   p: (l: L | undefined) => string;
   fmtDate: (iso: string, opts?: Intl.DateTimeFormatOptions) => string;
   fmtTime: (hhmm: string) => string;
+  /** "June 18 – 20, 2027"; just one date when only one is set. */
+  fmtRange: (from: string, to: string) => string;
 }
 
 const LANG_KEY = 'kr.lang';
@@ -162,6 +179,12 @@ export function LangProvider({ children }: { children: ReactNode }) {
     p: (l) => (l ? l[lang] || l.en : ''),
     fmtDate: (iso, opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) =>
       iso ? new Date(iso + 'T12:00:00').toLocaleDateString(locale, opts) : '',
+    fmtRange: (from, to) => {
+      const fmt = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' });
+      const day = (iso: string) => new Date(iso + 'T12:00:00');
+      if (from && to && from <= to) return fmt.formatRange(day(from), day(to));
+      return from || to ? fmt.format(day(from || to)) : '';
+    },
     fmtTime: (hhmm) => {
       if (!/^\d{1,2}:\d{2}$/.test(hhmm)) return hhmm;
       const [h, m] = hhmm.split(':').map(Number);

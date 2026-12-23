@@ -5,7 +5,7 @@ Live at **https://kalahandromaric.com**
 Bilingual (EN/FR) wedding site with private invite links, RSVPs and an admin dashboard.
 June 19, 2027 · The Abby – Kruse Plaza · Auburn, Indiana.
 
-- **`/`** — the website: story, the day & venue, on-site extras (360° photobooth, pearl necklace bar), program, attire, registry, FAQ.
+- **`/`** — the website: story, the day & venue, hotels & shuttle, on-site extras (360° photobooth, pearl necklace bar), program, attire, registry, FAQ.
 - **`/i/<token>`** — a household's personal invitation (envelope animation). The token *is* the key: no accounts, no passwords.
 - **`/i/<token>/rsvp`** — yes/no per person, plus-one (only when allowed), dietary needs, a song request, a note. Guests can reopen the link to change their answer until the deadline.
 - **`/i/demo`** — a preview of the invite and RSVP flow that saves nothing.

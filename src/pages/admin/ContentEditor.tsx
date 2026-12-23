@@ -7,6 +7,7 @@ import { logoNames } from '../../lib/logos';
 const SECTIONS = [
   ['basics', 'Basics'],
   ['venue', 'The day & venue'],
+  ['stay', 'Hotels & shuttle'],
   ['story', 'Our story'],
   ['extras', 'On-site extras'],
   ['program', 'Program'],
@@ -206,6 +207,57 @@ export default function ContentEditor() {
                 <Text label="Venue photo URL (replaces the map)" value={d.venue.photo} onChange={(v) => up('venue', { ...d.venue, photo: v })} />
               </div>
               <Bi label="Getting there" rows={3} value={d.venue.travel} onChange={(v) => up('venue', { ...d.venue, travel: v })} />
+            </>
+          )}
+
+          {section === 'stay' && (
+            <>
+              <h2 className="ah2">Hotels &amp; shuttle</h2>
+              <p className="admin-muted">The section appears on the site once a hotel has a name. Text after a comma in the title is shown in pink italics.</p>
+              <Bi label="Title" value={d.stay.title} onChange={(v) => up('stay', { ...d.stay, title: v })} />
+              <Bi label="Intro" rows={3} value={d.stay.intro} onChange={(v) => up('stay', { ...d.stay, intro: v })} />
+              <ListEditor
+                items={d.stay.hotels}
+                onChange={(v) => up('stay', { ...d.stay, hotels: v })}
+                make={() => ({
+                  name: '',
+                  address: '',
+                  from: '',
+                  to: '',
+                  bookUrl: '',
+                  note: emptyL(),
+                  pickup: emptyL(),
+                  goFrom: '',
+                  goTo: '',
+                  backFrom: '',
+                  backTo: '',
+                })}
+                addLabel="Add hotel"
+                itemLabel={(x, i) => x.name || `Hotel ${i + 1}`}
+                render={(x, set) => (
+                  <>
+                    <div className="grid2">
+                      <Text label="Hotel name" value={x.name} onChange={(v) => set({ ...x, name: v })} />
+                      <Text label="Address" value={x.address} onChange={(v) => set({ ...x, address: v })} />
+                      <Text label="Rooms held from" type="date" value={x.from} onChange={(v) => set({ ...x, from: v })} />
+                      <Text label="Rooms held until" type="date" value={x.to} onChange={(v) => set({ ...x, to: v })} />
+                      <Text label="Booking link (starts with https://)" type="url" placeholder="https://…" value={x.bookUrl} onChange={(v) => set({ ...x, bookUrl: v })} />
+                    </div>
+                    <Bi label="Note, e.g. group code (optional)" value={x.note} onChange={(v) => set({ ...x, note: v })} />
+                    <div className="subcard">
+                      <div className="ah3">Shuttle</div>
+                      <p className="admin-muted small">Leave empty if the shuttle doesn’t stop here. The animation shows the first two hotels with a shuttle.</p>
+                      <Bi label="Pickup spot" value={x.pickup} onChange={(v) => set({ ...x, pickup: v })} />
+                      <div className="grid2">
+                        <Text label="To the wedding, from" type="time" value={x.goFrom} onChange={(v) => set({ ...x, goFrom: v })} />
+                        <Text label="To the wedding, until" type="time" value={x.goTo} onChange={(v) => set({ ...x, goTo: v })} />
+                        <Text label="Back to the hotel, from" type="time" value={x.backFrom} onChange={(v) => set({ ...x, backFrom: v })} />
+                        <Text label="Back to the hotel, until" type="time" value={x.backTo} onChange={(v) => set({ ...x, backTo: v })} />
+                      </div>
+                    </div>
+                  </>
+                )}
+              />
             </>
           )}
 
