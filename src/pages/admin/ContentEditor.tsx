@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { publishContent, useContent } from '../../data/content';
-import type { L, SiteContent } from '../../content/types';
+import type { L, ShuttleHours, SiteContent } from '../../content/types';
 import { logoNames } from '../../lib/logos';
+import { hasShuttle, plusTwoHours } from '../../lib/stay';
 
 const SECTIONS = [
   ['basics', 'Basics'],
@@ -142,6 +143,8 @@ export default function ContentEditor() {
   };
 
   const d = draft;
+  const { hours } = d.stay;
+  const setHours = (v: Partial<ShuttleHours>) => up('stay', { ...d.stay, hours: { ...hours, ...v } });
   return (
     <div className="apage">
       <header className="apage__head">
@@ -216,6 +219,18 @@ export default function ContentEditor() {
               <p className="admin-muted">The section appears on the site once a hotel has a name. Text after a comma in the title is shown in pink italics.</p>
               <Bi label="Title" value={d.stay.title} onChange={(v) => up('stay', { ...d.stay, title: v })} />
               <Bi label="Intro" rows={3} value={d.stay.intro} onChange={(v) => up('stay', { ...d.stay, intro: v })} />
+              <div className="subcard">
+                <div className="ah3">Shuttle hours</div>
+                <p className="admin-muted small">
+                  One shuttle runs back and forth during both windows. Setting a start time fills in the end two hours later; change it if you need to.
+                </p>
+                <div className="grid2">
+                  <Text label="Start of the celebration, from" type="time" value={hours.startFrom} onChange={(v) => setHours({ startFrom: v, startTo: plusTwoHours(v) })} />
+                  <Text label="Start of the celebration, until" type="time" value={hours.startTo} onChange={(v) => setHours({ startTo: v })} />
+                  <Text label="End of the celebration, from" type="time" value={hours.endFrom} onChange={(v) => setHours({ endFrom: v, endTo: plusTwoHours(v) })} />
+                  <Text label="End of the celebration, until" type="time" value={hours.endTo} onChange={(v) => setHours({ endTo: v })} />
+                </div>
+              </div>
               <ListEditor
                 items={d.stay.hotels}
                 onChange={(v) => up('stay', { ...d.stay, hotels: v })}
@@ -226,11 +241,8 @@ export default function ContentEditor() {
                   to: '',
                   bookUrl: '',
                   note: emptyL(),
+                  shuttle: true,
                   pickup: emptyL(),
-                  goFrom: '',
-                  goTo: '',
-                  backFrom: '',
-                  backTo: '',
                 })}
                 addLabel="Add hotel"
                 itemLabel={(x, i) => x.name || `Hotel ${i + 1}`}
@@ -244,17 +256,11 @@ export default function ContentEditor() {
                       <Text label="Booking link (starts with https://)" type="url" placeholder="https://…" value={x.bookUrl} onChange={(v) => set({ ...x, bookUrl: v })} />
                     </div>
                     <Bi label="Note, e.g. group code (optional)" value={x.note} onChange={(v) => set({ ...x, note: v })} />
-                    <div className="subcard">
-                      <div className="ah3">Shuttle</div>
-                      <p className="admin-muted small">Leave empty if the shuttle doesn’t stop here. The animation shows the first two hotels with a shuttle.</p>
-                      <Bi label="Pickup spot" value={x.pickup} onChange={(v) => set({ ...x, pickup: v })} />
-                      <div className="grid2">
-                        <Text label="To the wedding, from" type="time" value={x.goFrom} onChange={(v) => set({ ...x, goFrom: v })} />
-                        <Text label="To the wedding, until" type="time" value={x.goTo} onChange={(v) => set({ ...x, goTo: v })} />
-                        <Text label="Back to the hotel, from" type="time" value={x.backFrom} onChange={(v) => set({ ...x, backFrom: v })} />
-                        <Text label="Back to the hotel, until" type="time" value={x.backTo} onChange={(v) => set({ ...x, backTo: v })} />
-                      </div>
-                    </div>
+                    <label className="afield afield--check">
+                      <input type="checkbox" checked={hasShuttle(x)} onChange={(e) => set({ ...x, shuttle: e.target.checked })} />
+                      The shuttle stops at this hotel
+                    </label>
+                    {hasShuttle(x) && <Bi label="Pickup spot" value={x.pickup} onChange={(v) => set({ ...x, pickup: v })} />}
                   </>
                 )}
               />

@@ -34,9 +34,10 @@ export const defaultContent: SiteContent = {
   stay: {
     title: { en: 'Stay close, ride with us', fr: 'Dormez tout près, venez avec nous' },
     intro: {
-      en: 'We’ve set rooms aside nearby, and a shuttle takes you from the hotel to the wedding, so you can leave the car behind.',
-      fr: 'Nous avons réservé des chambres tout près, et une navette vous emmène de l’hôtel au mariage : laissez la voiture sur place.',
+      en: 'We’ve set rooms aside nearby, and a shuttle runs back and forth between the hotels and the wedding, so you can leave the car behind.',
+      fr: 'Nous avons réservé des chambres tout près, et une navette fait l’aller-retour entre les hôtels et le mariage : laissez la voiture sur place.',
     },
+    hours: { startFrom: '', startTo: '', endFrom: '', endTo: '' },
     hotels: [],
   },
   story: {

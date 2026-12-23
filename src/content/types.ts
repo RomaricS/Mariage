@@ -54,12 +54,20 @@ export interface Hotel {
   bookUrl: string;
   /** Optional line under the dates, e.g. a group code. */
   note: L;
-  /** Shuttle; leave pickup and times empty when it doesn't stop here. Times are 24h HH:MM. */
+  /** Whether the shuttle stops here, and where guests wait for it. */
+  shuttle: boolean;
   pickup: L;
-  goFrom: string;
-  goTo: string;
-  backFrom: string;
-  backTo: string;
+}
+
+/**
+ * One shuttle runs back and forth between the hotels and the venue during two windows:
+ * the start and the end of the celebration. Times are 24h HH:MM.
+ */
+export interface ShuttleHours {
+  startFrom: string;
+  startTo: string;
+  endFrom: string;
+  endTo: string;
 }
 
 export interface SiteContent {
@@ -76,7 +84,7 @@ export interface SiteContent {
   hero: { kicker: L; line: L; photo: string };
   venue: { name: string; address: string; city: string; mapsUrl: string; photo: string; travel: L };
   /** Hidden on the site until a hotel is added. */
-  stay: { title: L; intro: L; hotels: Hotel[] };
+  stay: { title: L; intro: L; hours: ShuttleHours; hotels: Hotel[] };
   story: { title: L; chapters: StoryChapter[] };
   extras: { title: L; intro: L; items: Extra[] };
   program: { title: L; items: ProgramItem[] };

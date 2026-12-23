@@ -342,6 +342,11 @@ function Stay() {
   if (!hotels.length) return null;
   const stops = hotels.map((h, i) => ({ n: i + 1, name: h.name, bus: hasShuttle(h) })).filter((s) => s.bus);
   const hours = (from: string, to: string) => [from, to].filter(Boolean).map(fmtTime).join(' – ');
+  const { startFrom, startTo, endFrom, endTo } = c.stay.hours;
+  const runs = [
+    { label: t('shuttleStart'), time: hours(startFrom, startTo), way: `${t('theHotels')} → ${c.venue.name}` },
+    { label: t('shuttleEnd'), time: hours(endFrom, endTo), way: `${c.venue.name} → ${t('theHotels')}` },
+  ].filter((r) => r.time);
   return (
     <section id="stay" className="section wrap">
       <Reveal className="section-head section-head--center">
@@ -358,15 +363,24 @@ function Stay() {
           <ShuttleScene stops={stops.slice(0, 2)} venue={c.venue.name} pickupLabel={t('pickup')} arriveLabel={t('seeYouThere')} alt={t('shuttleAlt')} />
         </Reveal>
       )}
+      {stops.length > 0 && runs.length > 0 && (
+        <Reveal className="shuttle-hours">
+          <div className="shuttle-hours__title">
+            <BusIcon size={24} /> {t('shuttleRuns')}
+          </div>
+          {runs.map((r) => (
+            <div key={r.label} className="shuttle-hours__run">
+              <div className="eyebrow">{r.label}</div>
+              <div className="shuttle-hours__time">{r.time}</div>
+              <div className="shuttle-hours__way">{r.way}</div>
+            </div>
+          ))}
+        </Reveal>
+      )}
       <div className="hotels">
         {hotels.map((h, i) => {
           const dates = fmtRange(h.from, h.to);
           const book = webUrl(h.bookUrl);
-          const facts: [string, string][] = [
-            [t('pickup'), p(h.pickup)],
-            [t('toWedding'), hours(h.goFrom, h.goTo)],
-            [t('backToHotel'), hours(h.backFrom, h.backTo)],
-          ];
           return (
             <Reveal key={i} delay={i * 0.1} className="hotel">
               <div className="hotel__main">
@@ -406,20 +420,15 @@ function Stay() {
               </div>
               {hasShuttle(h) && (
                 <div className="hotel__bus">
-                  <div className="hotel__bus-title">
-                    <BusIcon size={22} /> {t('shuttleFromHere')}
-                  </div>
-                  <dl className="hotel__facts">
-                    {facts.map(
-                      ([label, value]) =>
-                        value && (
-                          <div key={label}>
-                            <dt>{label}</dt>
-                            <dd>{value}</dd>
-                          </div>
-                        ),
+                  <BusIcon size={22} />
+                  <div>
+                    <b>{t('shuttleStopsHere')}</b>
+                    {p(h.pickup) && (
+                      <span>
+                        {t('pickup')} · {p(h.pickup)}
+                      </span>
                     )}
-                  </dl>
+                  </div>
                 </div>
               )}
             </Reveal>

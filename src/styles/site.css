@@ -926,51 +926,69 @@ select {
 .hotel__bus {
   background: var(--navy);
   color: var(--cream);
-  padding: 22px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.hotel__bus-title {
+  padding: 20px 32px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
+  gap: 14px;
+  line-height: 1.5;
 }
 
-.hotel__bus-title svg {
+.hotel__bus svg {
+  flex: none;
   color: var(--pink);
 }
 
-.hotel__facts {
-  margin: 0;
+.hotel__bus span {
+  display: block;
+  font-size: 15px;
+  color: rgba(255, 248, 244, 0.82);
+}
+
+.shuttle-hours {
+  background: var(--blush);
+  border-radius: 28px;
+  padding: 26px 32px;
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  align-items: center;
+  gap: 20px 40px;
 }
 
-.hotel__facts div {
-  flex: 1 1 130px;
-}
-
-.hotel__facts dt {
-  font-size: 12px;
+.shuttle-hours__title {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--pink);
+  font-size: 18px;
 }
 
-.hotel__facts dd {
-  margin: 4px 0 0;
-  font-weight: 600;
-  line-height: 1.4;
+.shuttle-hours__title svg {
+  flex: none;
+  color: var(--rose);
+}
+
+.shuttle-hours__run {
+  flex: 1 1 250px;
+}
+
+.shuttle-hours__time {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 26px;
+}
+
+.shuttle-hours__way {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--ink-2);
 }
 
 @media (max-width: 600px) {
   .hotel__main,
-  .hotel__bus {
+  .hotel__bus,
+  .shuttle-hours {
     padding-inline: 24px;
   }
 }
