@@ -26,6 +26,7 @@ const ui = {
   addCalendar: { en: 'Add to calendar', fr: 'Ajouter au calendrier' },
   gettingThere: { en: 'Getting there', fr: 'Accès' },
   onSite: { en: 'On site', fr: 'Sur place' },
+  visitSite: { en: 'Visit their site', fr: 'Voir leur site' },
   programLabel: { en: 'Program of the day', fr: 'Programme de la journée' },
   attire: { en: 'Attire', fr: 'Tenue' },
   pleaseWear: { en: 'Our palette — please wear', fr: 'Notre palette — à porter' },

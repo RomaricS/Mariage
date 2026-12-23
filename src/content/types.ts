@@ -17,6 +17,10 @@ export interface Extra {
   title: L;
   text: L;
   tags: L[];
+  /** Vendor website; empty for none. Optional because items saved before it existed lack it. */
+  url?: string;
+  /** File name in src/assets/logos/; replaces the icon. */
+  logo?: string;
 }
 
 export interface ProgramItem {
@@ -57,7 +61,7 @@ export interface SiteContent {
   story: { title: L; chapters: StoryChapter[] };
   extras: { title: L; intro: L; items: Extra[] };
   program: { title: L; items: ProgramItem[] };
-  attire: { code: L; text: L; palette: PaletteColor[]; avoid: L };
+  attire: { code: L; text: L; palette: PaletteColor[]; avoid: L; avoidColors: PaletteColor[] };
   registry: {
     title: L;
     intro: L;

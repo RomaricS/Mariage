@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { publishContent, useContent } from '../../data/content';
 import type { L, SiteContent } from '../../content/types';
+import { logoNames } from '../../lib/logos';
 
 const SECTIONS = [
   ['basics', 'Basics'],
@@ -247,6 +248,30 @@ export default function ContentEditor() {
                   <>
                     <Bi label="Name" value={x.title} onChange={(v) => set({ ...x, title: v })} />
                     <Bi label="Description" rows={3} value={x.text} onChange={(v) => set({ ...x, text: v })} />
+                    <div className="grid2">
+                      <Text
+                        label="Website (optional)"
+                        type="url"
+                        placeholder="https://…"
+                        value={x.url ?? ''}
+                        onChange={(v) => set({ ...x, url: v.trim() })}
+                      />
+                      <label className="afield">
+                        Logo
+                        <select value={x.logo ?? ''} onChange={(e) => set({ ...x, logo: e.target.value })}>
+                          <option value="">None (show the icon)</option>
+                          {x.logo && !logoNames.includes(x.logo) && <option value={x.logo}>{x.logo} (file missing)</option>}
+                          {logoNames.map((n) => (
+                            <option key={n} value={n}>
+                              {n}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+                    {!logoNames.length && (
+                      <p className="admin-muted small">To offer logos here, add image files to src/assets/logos/ in the project and redeploy.</p>
+                    )}
                     <Bi
                       label="Tags (comma separated)"
                       value={{ en: x.tags.map((t) => t.en).join(', '), fr: x.tags.map((t) => t.fr).join(', ') }}
@@ -289,12 +314,30 @@ export default function ContentEditor() {
               <h2 className="ah2">Attire</h2>
               <Bi label="Dress code" value={d.attire.code} onChange={(v) => up('attire', { ...d.attire, code: v })} />
               <Bi label="Guidance" rows={3} value={d.attire.text} onChange={(v) => up('attire', { ...d.attire, text: v })} />
-              <Bi label="Please avoid" value={d.attire.avoid} onChange={(v) => up('attire', { ...d.attire, avoid: v })} />
+              <div className="ah3">Colors to wear</div>
               <ListEditor
                 items={d.attire.palette}
                 onChange={(v) => up('attire', { ...d.attire, palette: v })}
                 make={() => ({ name: emptyL(), hex: '#F2C4CC' })}
                 addLabel="Add color"
+                itemLabel={(x, i) => x.name.en || `Color ${i + 1}`}
+                render={(x, set) => (
+                  <>
+                    <label className="afield">
+                      Color
+                      <input type="color" value={x.hex} onChange={(e) => set({ ...x, hex: e.target.value })} />
+                    </label>
+                    <Bi label="Name" value={x.name} onChange={(v) => set({ ...x, name: v })} />
+                  </>
+                )}
+              />
+              <div className="ah3">Colors to avoid</div>
+              <Bi label="Please avoid" value={d.attire.avoid} onChange={(v) => up('attire', { ...d.attire, avoid: v })} />
+              <ListEditor
+                items={d.attire.avoidColors}
+                onChange={(v) => up('attire', { ...d.attire, avoidColors: v })}
+                make={() => ({ name: emptyL(), hex: '#FFFFFF' })}
+                addLabel="Add color to avoid"
                 itemLabel={(x, i) => x.name.en || `Color ${i + 1}`}
                 render={(x, set) => (
                   <>

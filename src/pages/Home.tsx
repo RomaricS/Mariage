@@ -6,6 +6,7 @@ import { fetchInvite, forgetToken, rememberedToken } from '../data/invites';
 import { useI18n } from '../i18n';
 import type { Invite } from '../lib/model';
 import { downloadIcs } from '../lib/calendar';
+import { logoUrl, webUrl } from '../lib/logos';
 import { LangToggle, Monogram, Names, Reveal, useNow } from '../components/ui';
 import {
   CalendarIcon,
@@ -334,11 +335,19 @@ function Extras() {
       <div className="extras">
         {c.extras.items.map((x, i) => {
           const Icon = extraIcons[i % extraIcons.length];
+          const logo = logoUrl(x.logo);
+          const href = webUrl(x.url);
           return (
             <Reveal key={i} delay={i * 0.1} className={`extra extra--${i % 2 ? 'blush' : 'navy'}`}>
-              <div className="extra__icon">
-                <Icon size={32} />
-              </div>
+              {logo ? (
+                <div className="extra__logo">
+                  <img src={logo} alt="" />
+                </div>
+              ) : (
+                <div className="extra__icon">
+                  <Icon size={32} />
+                </div>
+              )}
               <h3 className="h3">{p(x.title)}</h3>
               <p className="body">{p(x.text)}</p>
               <div className="tags">
@@ -348,6 +357,11 @@ function Extras() {
                   </span>
                 ))}
               </div>
+              {href && (
+                <a className="extra__link" href={href} target="_blank" rel="noopener noreferrer">
+                  {t('visitSite')} ↗
+                </a>
+              )}
             </Reveal>
           );
         })}
@@ -442,8 +456,13 @@ function Attire() {
         <Reveal delay={0.1} className="panel panel--small">
           <div className="panel__title">{t('kindlyAvoid')}</div>
           <div className="avoid">
-            <span className="swatch-x" style={{ background: '#FFFFFF' }} />
-            <span className="swatch-x" style={{ background: '#F3EBDD' }} />
+            {c.attire.avoidColors.length > 0 && (
+              <div className="avoid__swatches">
+                {c.attire.avoidColors.map((s, i) => (
+                  <span key={i} className="swatch-x" style={{ background: s.hex }} title={p(s.name)} role="img" aria-label={p(s.name)} />
+                ))}
+              </div>
+            )}
             <span className="body">{p(c.attire.avoid)}</span>
           </div>
         </Reveal>

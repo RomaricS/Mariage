@@ -111,6 +111,10 @@ export const defaultContent: SiteContent = {
       { name: { en: 'Lilac', fr: 'Lilas' }, hex: '#C9C3D9' },
     ],
     avoid: { en: 'White, ivory & cream — those are for the bride.', fr: 'Blanc, ivoire et crème — réservés à la mariée.' },
+    avoidColors: [
+      { name: { en: 'White', fr: 'Blanc' }, hex: '#FFFFFF' },
+      { name: { en: 'Ivory & cream', fr: 'Ivoire et crème' }, hex: '#F3EBDD' },
+    ],
   },
   registry: {
     title: { en: 'Your presence is the gift', fr: 'Votre présence est le plus beau cadeau' },

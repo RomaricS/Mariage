@@ -910,6 +910,40 @@ select {
   color: var(--pink);
 }
 
+.extra__logo {
+  align-self: flex-start;
+  height: 64px;
+  max-width: 180px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.extra__logo img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.extra__link {
+  align-self: flex-start;
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 15px;
+  color: inherit;
+  text-underline-offset: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.extra--navy .extra__link {
+  color: var(--pink);
+}
+
 .extra--navy::after {
   content: '';
   position: absolute;
@@ -1129,6 +1163,14 @@ select {
   display: flex;
   gap: 14px;
   align-items: center;
+}
+
+.avoid__swatches {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  max-width: 184px;
 }
 
 .swatch-x {
