@@ -38,6 +38,14 @@ function householdStatus(h: Household): 'attending' | 'declined' | 'partly' | 'a
   return 'awaiting';
 }
 
+type Side = 'all' | 'hers' | 'yours' | 'both';
+
+/** A household's side is its first member's, as the household editor sets it for everyone. */
+function householdSide(h: Household): Exclude<Side, 'all'> {
+  const s = h.members[0]?.side;
+  return s === 'hers' || s === 'yours' ? s : 'both';
+}
+
 const statusLabel = { attending: 'Attending', declined: 'Declined', partly: 'Partly', awaiting: 'Awaiting' };
 
 function shortDate(ts?: number | null) {
@@ -48,6 +56,22 @@ export default function Guests() {
   const a = useAdmin();
   const [params, setParams] = useSearchParams();
   const filter = (params.get('f') as Filter) || 'all';
+  const side = (params.get('s') as Side) || 'all';
+  const c = useContent();
+  const SIDES: [Side, string][] = [
+    ['all', 'Everyone'],
+    ['hers', `${c.couple.a}’s side`],
+    ['yours', `${c.couple.b}’s side`],
+    ['both', 'Shared'],
+  ];
+  const sideCount = (id: Side) => (id === 'all' ? a.households.length : a.households.filter((h) => householdSide(h) === id).length);
+  /** Change one filter and keep the other. */
+  const setFilter = (key: 'f' | 's', value: string) => {
+    const next = new URLSearchParams(params);
+    if (value === 'all') next.delete(key);
+    else next.set(key, value);
+    setParams(next);
+  };
   const [q, setQ] = useState('');
   const [sharing, setSharing] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
@@ -63,10 +87,11 @@ export default function Guests() {
       if (filter === 'awaiting' && st !== 'awaiting') return false;
       if (filter === 'attending' && st !== 'attending' && st !== 'partly') return false;
       if (filter === 'declined' && st !== 'declined') return false;
+      if (side !== 'all' && householdSide(h) !== side) return false;
       if (needle && !(h.name + ' ' + h.members.map((m) => m.name).join(' ')).toLowerCase().includes(needle)) return false;
       return true;
     });
-  }, [a.households, a.invites, filter, q]);
+  }, [a.households, a.invites, filter, side, q]);
 
   const shareH = a.households.find((h) => h.key === sharing);
   const editH = a.households.find((h) => h.key === editing);
@@ -96,8 +121,15 @@ export default function Guests() {
         </label>
         <div className="chips" role="group" aria-label="Filter">
           {FILTERS.map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setParams(id === 'all' ? {} : { f: id })}>
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter('f', id)}>
               {label}
+            </button>
+          ))}
+        </div>
+        <div className="chips" role="group" aria-label="Side">
+          {SIDES.map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={side === id} onClick={() => setFilter('s', id)}>
+              {label} <span className="chips__count">{sideCount(id)}</span>
             </button>
           ))}
         </div>
