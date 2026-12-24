@@ -6,13 +6,6 @@ export interface L {
   fr: string;
 }
 
-export interface StoryChapter {
-  year: string;
-  title: L;
-  text: L;
-  photo: string;
-}
-
 export interface Extra {
   title: L;
   text: L;
@@ -85,7 +78,8 @@ export interface SiteContent {
   venue: { name: string; address: string; city: string; mapsUrl: string; photo: string; travel: L };
   /** Hidden on the site until a hotel is added. */
   stay: { title: L; intro: L; hours: ShuttleHours; hotels: Hotel[] };
-  story: { title: L; chapters: StoryChapter[] };
+  /** The photos come from src/assets/story/ (shown as a carousel). */
+  story: { title: L };
   extras: { title: L; intro: L; items: Extra[] };
   program: { title: L; items: ProgramItem[] };
   attire: { code: L; text: L; palette: PaletteColor[]; avoid: L; avoidColors: PaletteColor[] };

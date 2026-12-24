@@ -9,6 +9,8 @@ import { downloadIcs } from '../lib/calendar';
 import { hasShuttle, visibleHotels } from '../lib/stay';
 import { logoUrl, webUrl } from '../lib/logos';
 import { ShuttleScene } from '../components/ShuttleScene';
+import { StoryCarousel } from '../components/StoryCarousel';
+import { storyPhotos } from '../lib/story';
 import { LangToggle, Monogram, Names, Reveal, useNow } from '../components/ui';
 import {
   BusIcon,
@@ -250,21 +252,12 @@ function Story() {
   return (
     <section id="story" className="section wrap">
       <SectionHead kicker={t('ourStory')} title={p(c.story.title)} />
-      <div className="story">
-        {c.story.chapters.map((ch, i) => (
-          <Reveal key={i} delay={i * 0.12} className={`story__chapter${i % 2 ? ' story__chapter--down' : ''}`}>
-            <div className={`arch-photo${i % 2 ? ' arch-photo--navy' : ''}`}>
-              {ch.photo ? <img src={ch.photo} alt="" /> : <HeartIcon size={36} />}
-            </div>
-            <div className="eyebrow">
-              {ch.year ? `${ch.year} · ` : ''}
-              {t('chapter')} {i + 1}
-            </div>
-            <h3 className="h3">{p(ch.title)}</h3>
-            <p className="body">{p(ch.text)}</p>
-          </Reveal>
-        ))}
-      </div>
+      <Reveal>
+        <StoryCarousel
+          photos={storyPhotos}
+          labels={{ region: t('storyPhotos'), prev: t('prevPhoto'), next: t('nextPhoto'), photo: (n) => `${t('photoN')} ${n}` }}
+        />
+      </Reveal>
     </section>
   );
 }

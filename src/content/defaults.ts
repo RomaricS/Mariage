@@ -42,26 +42,6 @@ export const defaultContent: SiteContent = {
   },
   story: {
     title: { en: 'How it all began', fr: 'Notre histoire' },
-    chapters: [
-      {
-        year: '',
-        title: { en: 'We met', fr: 'La rencontre' },
-        text: { en: 'The story of how we met is coming soon.', fr: 'L’histoire de notre rencontre arrive bientôt.' },
-        photo: '',
-      },
-      {
-        year: '',
-        title: { en: 'We explored', fr: 'Les aventures' },
-        text: { en: 'Trips, moves and adventures — more soon.', fr: 'Voyages et aventures — à suivre.' },
-        photo: '',
-      },
-      {
-        year: '',
-        title: { en: 'We said yes', fr: 'Le oui' },
-        text: { en: 'The proposal, told soon.', fr: 'La demande, racontée bientôt.' },
-        photo: '',
-      },
-    ],
   },
   extras: {
     title: { en: 'Little extras all evening', fr: 'De petites surprises toute la soirée' },

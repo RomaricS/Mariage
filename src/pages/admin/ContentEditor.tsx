@@ -271,23 +271,7 @@ export default function ContentEditor() {
             <>
               <h2 className="ah2">Our story</h2>
               <Bi label="Title" value={d.story.title} onChange={(v) => up('story', { ...d.story, title: v })} />
-              <ListEditor
-                items={d.story.chapters}
-                onChange={(v) => up('story', { ...d.story, chapters: v })}
-                make={() => ({ year: '', title: emptyL(), text: emptyL(), photo: '' })}
-                addLabel="Add chapter"
-                itemLabel={(c, i) => `Chapter ${i + 1}${c.title.en ? ' · ' + c.title.en : ''}`}
-                render={(c, set) => (
-                  <>
-                    <div className="grid2">
-                      <Text label="Year" value={c.year} onChange={(v) => set({ ...c, year: v })} />
-                      <Text label="Photo URL" value={c.photo} onChange={(v) => set({ ...c, photo: v })} />
-                    </div>
-                    <Bi label="Title" value={c.title} onChange={(v) => set({ ...c, title: v })} />
-                    <Bi label="Text" rows={4} value={c.text} onChange={(v) => set({ ...c, text: v })} />
-                  </>
-                )}
-              />
+              <p className="admin-muted">The carousel shows every photo in src/assets/story/ in the project, in file-name order (chapter-1.jpg, chapter-2.jpg…). To add, remove or reorder photos, change the files there and redeploy.</p>
             </>
           )}
 
