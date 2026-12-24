@@ -2,7 +2,8 @@
  * Vendor logos for the on-site extras: every image in src/assets/logos/ is bundled at build time,
  * keyed by its file name. Content stores only the file name, so a logo is added by dropping a file in.
  */
-const files = import.meta.glob('../assets/logos/*.{png,jpg,jpeg,svg,webp,avif,gif}', {
+// Both cases: phones and cameras often save files as .PNG / .JPG.
+const files = import.meta.glob('../assets/logos/*.{png,jpg,jpeg,svg,webp,avif,gif,PNG,JPG,JPEG,SVG,WEBP,AVIF,GIF}', {
   eager: true,
   query: '?url',
   import: 'default',
