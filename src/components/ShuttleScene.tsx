@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 import { useInView } from 'framer-motion';
 
 /** Road the bus follows, in the drawing's units. The stop positions in site.css are % along it. */
@@ -71,27 +71,52 @@ export interface SceneStop {
 }
 
 /**
- * The shuttle's round trip: guests ride from one or two hotels to the venue, then back again.
+ * The shuttle's round trip: guests ride from one or two hotels to the venue, then back again,
+ * from a sunny afternoon through sunset into night.
  * Plays only while on screen; on phones the view follows the bus. Motion lives in site.css.
  */
 export function ShuttleScene({ stops, venue, pickupLabel, arriveLabel, alt }: { stops: SceneStop[]; venue: string; pickupLabel: string; arriveLabel: string; alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref, { amount: 0.4 });
   const [first, second] = stops;
+  // useId gives ":r0:"; colons don't survive inside url(#…).
+  const uid = useId().replace(/:/g, '');
+  const moonId = `moon-${uid}`;
+  const glowId = `glow-${uid}`;
   return (
     <div ref={ref} className={`shuttle shuttle--stops-${second ? 2 : 1}${visible ? ' is-playing' : ''}`}>
       <svg className="shuttle__svg" role="img" aria-label={alt} viewBox="0 0 1200 440">
-        <rect width="1200" height="440" fill="#1C2B4B" />
-        {STARS.map(([x, y, r], i) => (
-          <circle key={i} className="shuttle__star" style={{ animationDelay: `${-i * 0.7}s` }} cx={x} cy={y} r={r} fill="#FFF8F4" />
-        ))}
-        <circle cx="700" cy="74" r="30" fill="#FFF8F4" />
-        <circle cx="712" cy="66" r="27" fill="#1C2B4B" />
-        <path d="M0 300 C160 220 300 270 440 250 S720 200 860 250 S1100 230 1200 270 V440 H0 Z" fill="#24365B" />
-        <path d="M0 330 C200 290 340 320 520 310 S900 280 1200 310 V440 H0 Z" fill="#2A3D63" />
+        <defs>
+          <mask id={moonId}>
+            <circle cx="700" cy="74" r="30" fill="#fff" />
+            <circle cx="712" cy="66" r="27" fill="#000" />
+          </mask>
+          <linearGradient id={glowId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.15" stopColor="#F6B39C" stopOpacity={0} />
+            <stop offset="0.7" stopColor="#F6B39C" />
+          </linearGradient>
+        </defs>
+
+        {/* sky: afternoon on the way there, sunset at the venue, night on the way back (site.css) */}
+        <rect className="shuttle__sky" width="1200" height="440" />
+        <rect className="shuttle__glow" width="1200" height="440" fill={`url(#${glowId})`} />
+        <circle className="shuttle__sun" cx="780" cy="82" r="34" />
+        <g className="shuttle__day" fill="#FFF8F4">
+          <path d="M120 96 a20 20 0 0 1 36 -10 a26 26 0 0 1 46 6 a16 16 0 0 1 4 30 H126 a14 14 0 0 1 -6 -26 Z" />
+          <path d="M430 58 a16 16 0 0 1 29 -8 a21 21 0 0 1 37 5 a13 13 0 0 1 3 24 H435 a11 11 0 0 1 -5 -21 Z" opacity={0.8} />
+          <path d="M1040 92 a18 18 0 0 1 32 -9 a23 23 0 0 1 41 5 a14 14 0 0 1 4 27 H1046 a12 12 0 0 1 -6 -23 Z" opacity={0.9} />
+        </g>
+        <g className="shuttle__night">
+          {STARS.map(([x, y, r], i) => (
+            <circle key={i} className="shuttle__star" style={{ animationDelay: `${-i * 0.7}s` }} cx={x} cy={y} r={r} fill="#FFF8F4" />
+          ))}
+          <circle cx="700" cy="74" r="30" fill="#FFF8F4" mask={`url(#${moonId})`} />
+        </g>
+        <path className="shuttle__hill-far" d="M0 300 C160 220 300 270 440 250 S720 200 860 250 S1100 230 1200 270 V440 H0 Z" />
+        <path className="shuttle__hill-near" d="M0 330 C200 290 340 320 520 310 S900 280 1200 310 V440 H0 Z" />
 
         {/* first hotel */}
-        <rect x="185" y="140" width="130" height="200" rx="6" fill="#0E1730" />
+        <rect className="shuttle__building" x="185" y="140" width="130" height="200" rx="6" />
         <rect x="178" y="132" width="144" height="12" rx="4" fill="#F2C4CC" />
         <rect x="215" y="106" width="70" height="24" rx="5" fill="#F2C4CC" />
         <text className="shuttle__sign" x="250" y="123" fontSize={13} letterSpacing={2}>
@@ -102,7 +127,7 @@ export function ShuttleScene({ stops, venue, pickupLabel, arriveLabel, alt }: { 
         {/* second hotel */}
         {second && (
           <>
-            <rect x="505" y="215" width="190" height="150" rx="6" fill="#0E1730" />
+            <rect className="shuttle__building" x="505" y="215" width="190" height="150" rx="6" />
             <path d="M495 217 L600 160 L705 217 Z" fill="#E3A9B5" />
             <circle cx="600" cy="196" r="10" fill="#FFF8F4" />
             <rect x="558" y="228" width="84" height="20" rx="5" fill="#E3A9B5" />

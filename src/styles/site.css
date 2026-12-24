@@ -1121,6 +1121,84 @@ select {
   animation-name: shuttle-label3;
 }
 
+/* Time of day, on the same 32s clock: afternoon for the pickups (0–20%), sunset while the bus
+   reaches and waits at the venue (20–50%), night from when it leaves (58%) until it is off screen
+   (96%), then a quick fade back to afternoon. Static colours are the afternoon (reduced motion). */
+.shuttle__sky {
+  fill: #a9c1e0;
+  animation-name: shuttle-sky;
+}
+.shuttle__glow {
+  opacity: 0;
+  animation-name: shuttle-glow;
+}
+.shuttle__sun {
+  fill: #fff1d6;
+  animation-name: shuttle-sun;
+}
+.shuttle__day {
+  animation-name: shuttle-day;
+}
+.shuttle__night {
+  opacity: 0;
+  animation-name: shuttle-night;
+}
+.shuttle__hill-far {
+  fill: #93abd2;
+  animation-name: shuttle-hill-far;
+}
+.shuttle__hill-near {
+  fill: #6f8ab8;
+  animation-name: shuttle-hill-near;
+}
+.shuttle__building {
+  fill: #3a4f7d;
+  animation-name: shuttle-building;
+}
+@keyframes shuttle-sky {
+  0%, 20%, 100% { fill: #a9c1e0; }
+  36% { fill: #ecbcb4; }
+  46% { fill: #b87088; }
+  58%, 96% { fill: #1c2b4b; }
+}
+@keyframes shuttle-glow {
+  0%, 22%, 58%, 100% { opacity: 0; }
+  38% { opacity: 0.85; }
+  48% { opacity: 0.55; }
+}
+@keyframes shuttle-sun {
+  0%, 20% { transform: translateY(0); fill: #fff1d6; opacity: 1; }
+  46% { transform: translateY(120px); fill: #f7a98e; opacity: 1; }
+  56% { transform: translateY(200px); fill: #f39a86; opacity: 1; }
+  58%, 97% { transform: translateY(240px); fill: #f39a86; opacity: 0; }
+  98% { transform: translateY(0); fill: #fff1d6; opacity: 0; }
+  100% { transform: translateY(0); fill: #fff1d6; opacity: 1; }
+}
+@keyframes shuttle-day {
+  0%, 24%, 100% { opacity: 1; }
+  40%, 96% { opacity: 0; }
+}
+@keyframes shuttle-night {
+  0%, 44%, 98%, 100% { opacity: 0; }
+  58%, 95% { opacity: 1; }
+}
+@keyframes shuttle-hill-far {
+  0%, 20%, 100% { fill: #93abd2; }
+  36% { fill: #b98fa2; }
+  46% { fill: #6c4f72; }
+  58%, 96% { fill: #24365b; }
+}
+@keyframes shuttle-hill-near {
+  0%, 20%, 100% { fill: #6f8ab8; }
+  36% { fill: #c79dae; }
+  46% { fill: #7a5a80; }
+  58%, 96% { fill: #2a3d63; }
+}
+@keyframes shuttle-building {
+  0%, 20%, 100% { fill: #3a4f7d; }
+  40% { fill: #2a3558; }
+  58%, 96% { fill: #0e1730; }
+}
 @keyframes shuttle-drive {
   0% {
     offset-distance: 0%;
