@@ -1885,8 +1885,8 @@ select {
 }
 
 .look {
-  flex: 1 1 240px;
-  max-width: 280px;
+  flex: 1 1 220px;
+  max-width: 264px;
   border-radius: 28px;
   padding: 28px 24px 24px;
   display: flex;
@@ -1896,13 +1896,32 @@ select {
   text-align: center;
 }
 
-.look svg {
-  margin-bottom: 6px;
-  transition: transform 400ms var(--ease);
+.look__photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 8px;
+  border-radius: 999px 999px 20px 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -18px rgba(14, 23, 48, 0.55);
 }
 
-.look:hover svg {
-  transform: translateY(-6px) rotate(-2deg);
+.look__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 600ms var(--ease);
+}
+
+.look:hover .look__photo img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .look:hover .look__photo img {
+    transform: none;
+  }
 }
 
 .look--blush {

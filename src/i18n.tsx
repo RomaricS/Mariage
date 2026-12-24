@@ -55,6 +55,8 @@ const ui = {
   gownSub: { en: 'Floor-length or elegant midi', fr: 'Longue ou midi élégante' },
   suit: { en: 'Dark suit or tuxedo', fr: 'Costume sombre ou smoking' },
   suitSub: { en: 'Tie or bow tie, polished shoes', fr: 'Cravate ou nœud papillon, chaussures cirées' },
+  evening: { en: 'Evening gown', fr: 'Robe de soirée' },
+  eveningSub: { en: 'Satin, sequins and a little sparkle welcome', fr: 'Satin, paillettes et une touche de brillant bienvenus' },
   jumpsuit: { en: 'Dressy jumpsuit', fr: 'Combinaison habillée' },
   jumpsuitSub: { en: 'Tailored, in an evening fabric', fr: 'Bien coupée, dans un tissu de soirée' },
   registry: { en: 'Registry', fr: 'Liste de mariage' },

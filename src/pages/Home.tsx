@@ -11,6 +11,10 @@ import { logoUrl, webUrl } from '../lib/logos';
 import { ShuttleScene } from '../components/ShuttleScene';
 import { StoryCarousel } from '../components/StoryCarousel';
 import { storyPhotos } from '../lib/story';
+import gownPhoto from '../assets/attire/gown.jpg';
+import suitPhoto from '../assets/attire/suit.jpg';
+import jumpsuitPhoto from '../assets/attire/jumpsuit.jpg';
+import eveningPhoto from '../assets/attire/evening.jpg';
 import { LangToggle, Monogram, Names, Reveal, useNow } from '../components/ui';
 import {
   BusIcon,
@@ -512,6 +516,15 @@ function Program() {
   );
 }
 
+// Outfit photos live in src/assets/attire/ (see the README there).
+// `focus` is the CSS object-position used when the arch crops the photo.
+const LOOKS = [
+  { tone: 'blush', photo: gownPhoto, title: 'gown', sub: 'gownSub', focus: 'center 30%' },
+  { tone: 'navy', photo: suitPhoto, title: 'suit', sub: 'suitSub', focus: '28% center' },
+  { tone: 'cream', photo: eveningPhoto, title: 'evening', sub: 'eveningSub', focus: 'center 30%' },
+  { tone: 'blush', photo: jumpsuitPhoto, title: 'jumpsuit', sub: 'jumpsuitSub', focus: 'center 30%' },
+] as const;
+
 function Attire() {
   const c = useContent();
   const { t, p } = useI18n();
@@ -522,37 +535,15 @@ function Attire() {
         <p className="body body--center attire__text">{p(c.attire.text)}</p>
       </Reveal>
       <div className="looks">
-        <Reveal className="look look--blush">
-          <svg role="img" aria-label={t('gown')} width="140" height="220" viewBox="0 0 140 220">
-            <circle cx="70" cy="22" r="14" fill="#1C2B4B" />
-            <path d="M56 44h28l6 40H50z" fill="#1C2B4B" />
-            <path d="M50 84h40l30 128H20z" fill="#E3A9B5" />
-            <path d="M50 84h40" stroke="#1C2B4B" strokeWidth="4" />
-          </svg>
-          <div className="look__title">{t('gown')}</div>
-          <div className="look__sub">{t('gownSub')}</div>
-        </Reveal>
-        <Reveal delay={0.1} className="look look--navy">
-          <svg role="img" aria-label={t('suit')} width="140" height="220" viewBox="0 0 140 220">
-            <circle cx="70" cy="22" r="14" fill="#F2C4CC" />
-            <path d="M38 46h64l8 82H30z" fill="#0E1730" stroke="#F2C4CC" strokeWidth="2" />
-            <path d="M58 46l12 34 12-34" fill="#FFF8F4" />
-            <path d="M62 52l8 4 8-4-8 6z" fill="#F2C4CC" />
-            <path d="M46 128h20l-2 80H48zM74 128h20l-2 80H76z" fill="#0E1730" stroke="#F2C4CC" strokeWidth="2" />
-          </svg>
-          <div className="look__title">{t('suit')}</div>
-          <div className="look__sub">{t('suitSub')}</div>
-        </Reveal>
-        <Reveal delay={0.2} className="look look--cream">
-          <svg role="img" aria-label={t('jumpsuit')} width="140" height="220" viewBox="0 0 140 220">
-            <circle cx="70" cy="22" r="14" fill="#1C2B4B" />
-            <path d="M54 44h32l4 64H50z" fill="#1C2B4B" />
-            <path d="M50 108h40l4 100H74l-4-70-4 70H46z" fill="#1C2B4B" />
-            <path d="M50 108h40" stroke="#E3A9B5" strokeWidth="6" />
-          </svg>
-          <div className="look__title">{t('jumpsuit')}</div>
-          <div className="look__sub">{t('jumpsuitSub')}</div>
-        </Reveal>
+        {LOOKS.map((l, i) => (
+          <Reveal key={l.title} delay={i * 0.1} className={`look look--${l.tone}`}>
+            <div className="look__photo">
+              <img src={l.photo} alt={t(l.title)} loading="lazy" decoding="async" style={{ objectPosition: l.focus }} />
+            </div>
+            <div className="look__title">{t(l.title)}</div>
+            <div className="look__sub">{t(l.sub)}</div>
+          </Reveal>
+        ))}
       </div>
       <div className="palette-row">
         <Reveal className="panel">
