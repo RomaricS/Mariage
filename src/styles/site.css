@@ -1642,8 +1642,8 @@ select {
 
 .extra__logo {
   align-self: flex-start;
-  height: 64px;
-  max-width: 180px;
+  height: 96px;
+  max-width: 220px;
   padding: 8px 14px;
   border-radius: 16px;
   background: var(--cream);
@@ -1657,6 +1657,11 @@ select {
   max-height: 100%;
   max-width: 100%;
   object-fit: contain;
+}
+
+/* Keep the line breaks typed in the admin. */
+.extra .body {
+  white-space: pre-line;
 }
 
 .extra__link {
